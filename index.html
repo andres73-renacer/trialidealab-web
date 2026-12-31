@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<!--
+  ==============================================================================
+  PROYECTO: TrialIdeaLab — Maqueta Base v0.1.0 + Menú Teoría
+  AUTOR: Andrés / TrialIdeaLab
+  FECHA DE CREACIÓN: Diciembre 2026
+  DERECHOS: Copyright (c) 2026 Andrés / TrialIdeaLab. Todos los derechos reservados.
+  
+  AVISO LEGAL: Queda prohibida la reproducción, copia, distribución o ingeniería
+  inversa total o parcial del código fuente, diseño de interfaz (UI/UX), 
+  estructura y personajes originales (incluyendo "Ginger") sin autorización 
+  expresa y por escrito de su autor.
+  ==============================================================================
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Andrés - TrialIdeaLab">
+  <meta name="copyright" content="Copyright © 2026 Andrés / TrialIdeaLab. Todos los derechos reservados.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Maqueta Base v0.1.0 + Menú Teoría — trialidealab</title>
+
+  <style>
+    :root {
+      --bg-principal: #f4f6f8;
+      --bg-teoria: #eef5f0;
+      --bg-practica: #f7eff1;
+      --color-primario: #1e293b;
+      --texto-principal: #0f172a;
+      --texto-secundario: #334155;
+      --borde-suave: #cbd5e1;
+      --bg-banner: #eef2f6;
+      --secdiv-bg: #313744;
+
+      /* Menú de 5 botones (solo teoría) */
+      --barra-bg: #0f172a;
+      --barra-borde: #1e293b;
+      --btn-bg: #1e293b;
+      --btn-borde: #334155;
+      --btn-hover: #334155;
+
+      /* Visor de código (estilo editor oscuro por defecto) */
+      --code-bg: #1e2430;
+      --code-header: #151922;
+      --code-text: #e2e8f0;
+      --code-gutter: #64748b;
+      --code-accent: #55ffaa;
+
+      /* Nota tipo post-it */
+      --nota-bg: #fef3c7;
+      --nota-borde: #d97706;
+      --nota-texto: #1e293b;
+
+      /* Diálogo Ginger (con colchón de respaldo para halo) */
+      --ginger-bg: #e6f4ea;
+      --ginger-borde: #0ea5e9;
+      --ginger-texto: #0f172a;
+      --ginger-colchon: rgba(15, 23, 42, 0.35);
+    }
+
+    html[data-theme="dark"] {
+      --bg-principal: #0f141c;
+      --bg-teoria: #161d26;
+      --bg-practica: #1b1829;
+      --color-primario: #e2e8f0;
+      --texto-principal: #f1f5f9;
+      --texto-secundario: #cbd5e1;
+      --borde-suave: #334155;
+      --bg-banner: #1e293b;
+      --secdiv-bg: #252b36;
+
+      --barra-bg: #0b1120;
+      --barra-borde: #1e293b;
+      --btn-bg: #1e293b;
+      --btn-borde: #475569;
+      --btn-hover: #334155;
+
+      --code-bg: #0d121a;
+      --code-header: #090d13;
+      --code-text: #e2e8f0;
+      --code-gutter: #64748b;
+      --code-accent: #55ffaa;
+
+      --nota-bg: #2b2314;
+      --nota-borde: #f59e0b;
+      --nota-texto: #fef3c7;
+
+      --ginger-bg: #132629;
+      --ginger-borde: #38bdf8;
+      --ginger-texto: #e2f1f5;
+      --ginger-colchon: rgba(2, 6, 23, 0.72);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-principal);
+      color: var(--texto-principal);
+      line-height: 1.6;
+      padding: 0 clamp(0.25rem, 1.5vw, 0.5rem) 0 0;
+    }
+
+    p {
+      margin: 0.75em 0;
+      font-size: 1em;
+      color: var(--texto-secundario);
+    }
+
+    .contenedor-fluido {
+      width: 100%;
+      max-width: 1920px;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(1rem, 2vw, 1.75rem);
+    }
+
+    /* DIV 1: Zona Teórica (contiene lateral sticky + artículo) */
+    .zona-columnas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    .secdiv {
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      flex-shrink: 0;
+      width: 315px;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      background: var(--secdiv-bg);
+      color: #fff;
+      border-radius: 0;
+      overflow: hidden;
+    }
+
+    .secdiv-slot {
+      width: 300px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 0;
+    }
+
+    .banner-lateral {
+      width: 300px;
+      height: 600px;
+      max-height: 100%;
+      border: 2px dashed rgba(255, 255, 255, 0.28);
+      border-radius: 6px;
+      background-color: var(--bg-banner);
+    }
+
+    .secdiv-rotulo {
+      width: 15px;
+      flex-shrink: 0;
+      writing-mode: vertical-rl;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .columna-derecha {
+      flex: 1 1 320px;
+      background-color: var(--bg-teoria);
+      border: 1px solid var(--borde-suave);
+      border-radius: 10px;
+      padding: 0 0 clamp(1rem, 2.5vw, 2rem) 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* Menú de 5 botones: acompaña SOLO dentro de <article> */
+    .menu-teoria-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 52px;
+      padding: 4px 10px;
+      background: var(--barra-bg);
+      border-bottom: 1px solid var(--barra-borde);
+      border-radius: 10px 10px 0 0;
+      color: #fff;
+    }
+
+    .bloque-botones-derecha {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      position: relative;
+    }
+
+    .btn-compacto {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      background: var(--btn-bg);
+      border: 1px solid var(--btn-borde);
+      border-radius: 6px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-compacto:hover { background: var(--btn-hover); }
+
+    .dropdown-wrap { position: relative; display: inline-flex; }
+
+    .dropdown-menu-flotante {
+      display: none;
+      position: absolute;
+      top: 48px;
+      right: 0;
+      width: 190px;
+      background: var(--btn-bg);
+      border: 1px solid var(--btn-borde);
+      border-radius: 8px;
+      flex-direction: column;
+      z-index: 80;
+      overflow: hidden;
+    }
+
+    .dropdown-menu-flotante.abierto { display: flex; }
+
+    .dropdown-menu-flotante a {
+      padding: 9px 12px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .dropdown-menu-flotante a:hover { background: var(--btn-hover); }
+
+    /* Escala tipográfica estándar compatible con todos los navegadores */
+    .cuerpo-teoria {
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      font-size: 1rem;
+      transition: font-size 0.2s ease-out;
+    }
+
+    .cuerpo-teoria.porcentaje-90 { font-size: 0.9rem; }
+    .cuerpo-teoria.porcentaje-100 { font-size: 1rem; }
+    .cuerpo-teoria.porcentaje-110 { font-size: 1.12rem; }
+    .cuerpo-teoria.porcentaje-120 { font-size: 1.25rem; }
+
+    .subtema {
+      padding: 0 clamp(1rem, 2.5vw, 2rem);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      scroll-margin-top: 70px;
+    }
+
+    /* Visor de código tipo editor */
+    .visor-codigo {
+      margin-left: clamp(1rem, 2.5vw, 2rem);
+      margin-right: clamp(1rem, 2.5vw, 2rem);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--borde-suave);
+      background: var(--code-bg);
+      color: var(--code-text);
+    }
+
+    .visor-codigo-barra {
+      background: var(--code-header);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.8rem;
+      color: var(--code-accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .visor-codigo pre {
+      padding: 0.9rem 1rem;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      line-height: 1.5;
+    }
+
+    /* Nota post-it */
+    .nota-postit {
+      margin-left: clamp(1rem, 2.5vw, 2rem);
+      margin-right: clamp(1rem, 2.5vw, 2rem);
+      background: var(--nota-bg);
+      color: var(--nota-texto);
+      border-left: 4px solid var(--nota-borde);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      font-size: 0.95em;
+    }
+
+    /* Diálogo Ginger con colchón/sombra de respaldo */
+    .ginger-dialogo {
+      margin-left: clamp(1rem, 2.5vw, 2rem);
+      margin-right: clamp(1rem, 2.5vw, 2rem);
+      position: relative;
+      background: var(--ginger-bg);
+      color: var(--ginger-texto);
+      border: 1px solid var(--ginger-borde);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      box-shadow: 0 8px 22px var(--ginger-colchon);
+    }
+
+    .ginger-etiqueta {
+      display: inline-block;
+      font-size: 0.75em;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+      color: var(--ginger-borde);
+    }
+
+    .banner-separador {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      background: #1e293b;
+      border-top: 2px solid #94a3b8;
+      border-bottom: 2px solid #94a3b8;
+      min-height: 90px;
+      margin: 0;
+    }
+
+    /* DIV 2: Zona Práctica */
+    .zona-unificada {
+      width: 100%;
+      background-color: var(--bg-practica);
+      border: 1px solid var(--borde-suave);
+      border-radius: 10px;
+      padding: clamp(1rem, 2.5vw, 2rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .fila-multimedia {
+      display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 0.35rem;
+    }
+
+    .caja-video-contenedor {
+order: 1;
+  width: 100%;
+  
+    }
+
+.btn-intercambiar-medio {
+      order: 2;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-borde);
+  border-radius: 50%;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+    }
+
+.btn-intercambiar-medio:hover {
+      background: var(--btn-hover);
+    }
+
+    .carrusel-esquemas {
+order: 3;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 2px dashed var(--borde-suave);
+  border-radius: 8px;
+  background-color: var(--bg-principal);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--texto-secundario);
+    }
+
+.fila-multimedia.invertido .caja-video-contenedor {
+      order: 3;
+    }
+.fila-multimedia.invertido .carrusel-esquemas {
+      order: 1;
+    }
+
+.zona-practica {
+display: flex;
+flex-direction: column;
+gap: 0.5rem;
+}
+.zona-practica label {
+font-weight: 600;
+font-size: 0.95rem;
+color: var(--color-primario);
+}
+.bloc-notas {
+width: 100%;
+min-height: 160px;
+padding: 1rem;
+border: 1px solid var(--borde-suave);
+border-radius: 8px;
+background-color: var(--bg-principal);
+font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+font-size: 0.9rem;
+color: var(--texto-principal);
+resize: vertical;
+}
+.video-ligero {
+position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #1e293b;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+.video-ligero iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+.video-ligero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+  transition: opacity 0.2s ease, transform 0.3s ease;
+  z-index: 0;
+}
+
+.video-ligero:hover img {
+  opacity: 0.6;
+  transform: scale(1.03);
+}
+
+.boton-play-translucido {
+position: relative;
+  z-index: 1;
+width: 64px;
+height: 44px;
+background-color: rgba(230, 33, 23, 0.85);
+border-radius: 10px;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.boton-play-translucido::after {
+content: "";
+border-style: solid;
+border-width: 9px 0 9px 17px;
+border-color: transparent transparent transparent rgba(255, 255, 255, 0.95);
+margin-left: 4px;
+}
+.texto-cargar-video {
+position: relative;
+  z-index: 1;
+text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+color: #f8fafc;
+font-size: 0.9rem;
+text-align: center;
+padding: 0 10px;
+}
+h1 { font-size: 1.75em; color: var(--color-primario); }
+h2 { font-size: 1.35em; color: var(--color-primario); }
+.aviso-foro {
+      background-color: var(--bg-teoria);
+      border: 1px solid var(--borde-suave);
+      border-left: 4px solid var(--color-primario);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      text-align: center;
+    }
+
+    .aviso-foro p {
+      margin: 0.25rem 0;
+    }
+
+    .aviso-foro a {
+      color: var(--color-primario);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .aviso-foro-regla {
+      font-size: 0.88em;
+      opacity: 0.85;
+    }
+footer {
+text-align: center;
+padding: 1.25rem;
+font-size: clamp(0.8rem, 1vw, 0.95rem);
+color: var(--texto-secundario);
+border-top: 1px solid var(--borde-suave);
+}
+
+.barra-tema {
+display: flex;
+justify-content: flex-end;
+align-items: center;
+gap: 0.5rem;
+margin-top: 0.75rem;
+}
+.btn-tema {
+background: var(--secdiv-bg);
+color: #fff;
+border: 1px solid var(--borde-suave);
+border-radius: 6px;
+padding: 0.45rem 0.85rem;
+font-size: 0.85rem;
+cursor: pointer;
+}
+
+.barra-legal-superior {
+  padding: 0 clamp(1rem, 2.5vw, 2rem);
+  font-size: 0.78em;
+  color: var(--texto-secundario);
+  opacity: 0.85;
+  margin-bottom: -0.75rem; /* Lo acerca sutilmente al título */
+}
+
+.barra-legal-superior a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.barra-legal-superior a:hover {
+  color: var(--color-primario);
+  opacity: 1;
+}
+
+@media (max-width: 750px) {
+body { padding: 0; }
+.secdiv {
+flex-direction: column;
+position: static;
+flex: 1 1 100%;
+width: 100%;
+height: auto;
+padding: 0.5rem 0 0;
+}
+.secdiv-slot { width: 100%; height: auto; padding: 0 10px; }
+.banner-lateral { width: 300px; max-width: 100%; height: 50px; }
+.secdiv-rotulo { width: 100%; height: 15px; writing-mode: horizontal-tb; }
+.menu-teoria-sticky { border-radius: 0; }
+.columna-derecha, .zona-unificada {
+padding: 0 0 1rem 0;
+border-radius: 0;
+border-left: none;
+border-right: none;
+}
+.zona-unificada {
+        padding: 1rem 0;
+        gap: 1rem;
+      }
+.zona-unificada > h2,
+.zona-practica {
+        padding: 0 0.5rem;
+      }
+.fila-multimedia {
+        gap: 0;
+      }
+.btn-intercambiar-medio {
+        margin: 0.2rem;
+      }
+.cuerpo-teoria { padding: 0 0.5rem; }
+
+.carrusel-esquemas {
+        margin: 0 0.5rem;
+      }
+}
+
+@media (min-width: 560px) {
+  .fila-multimedia {
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    gap: 0.35rem 8px;
+  }
+
+  /* El botón va arriba, en la columna izquierda de la galería (derecha) */
+  .btn-intercambiar-medio {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: start;
+    margin-left: -21px; /* Lo centra justo sobre la línea divisoria entre ambos */
+    order: unset;
+  }
+
+  .caja-video-contenedor {
+    grid-row: 2;
+    grid-column: 1;
+    order: unset;
+  }
+
+  .carrusel-esquemas {
+    grid-row: 2;
+    grid-column: 2;
+margin: 0;
+    order: unset;
+  }
+
+  /* Invertido en horizontal */
+  .fila-multimedia.invertido .caja-video-contenedor {
+    grid-column: 2;
+    
+  }
+
+  .fila-multimedia.invertido .carrusel-esquemas {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .video-ligero {
+    border-radius: 0;
+  }
+.fila-multimedia {
+        gap: 0;
+      }
+.btn-intercambiar-medio {
+        margin: 0.2rem;
+      }
+.carrusel-esquemas { 
+margin: 0;
+ border-radius: 0;
+ }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+  <div class="contenedor-fluido">
+
+    <!-- DIV 1: Zona Teórica -->
+    <div class="zona-columnas" id="bloque-teorico">
+      <aside class="secdiv" aria-label="Espacio lateral">
+        <div class="secdiv-slot">
+          <div class="banner-lateral"></div>
+        </div>
+        <div class="secdiv-rotulo" aria-hidden="true"></div>
+      </aside>
+
+      <article class="columna-derecha">
+        <nav class="menu-teoria-sticky" aria-label="Accesos rápidos de teoría">
+          <div class="bloque-botones-derecha">
+            <div class="dropdown-wrap">
+              <button type="button" class="btn-compacto" id="btn-idioma" title="Idioma" aria-label="Seleccionar idioma" aria-expanded="false">文/A</button>
+              <div class="dropdown-menu-flotante" id="menu-idioma">
+                <a href="#bloque-teorico">🇪🇸 Español</a>
+                <a href="#bloque-teorico">🇬🇧 English</a>
+                <a href="#bloque-teorico">🇵🇹 Português</a>
+                <a href="#bloque-teorico">🇫🇷 Français</a>
+              </div>
+            </div>
+
+            <div class="dropdown-wrap">
+              <button type="button" class="btn-compacto" id="btn-indice" title="Índice" aria-label="Abrir índice de contenidos" aria-expanded="false">🔍</button>
+              <div class="dropdown-menu-flotante" id="menu-indice">
+                <a href="#bloque-teorico">📋 Introducción</a>
+                <a href="#bloque-subtema-1">📋 Subtema 1</a>
+                <a href="#bloque-practico">🛠️ Ir al Taller</a>
+              </div>
+            </div>
+
+            <button type="button" class="btn-compacto" id="btn-zoom" title="Tamaño de texto" aria-label="Cambiar tamaño de texto">A±</button>
+            <button type="button" class="btn-compacto" id="btn-login" title="Sesión" aria-label="Iniciar o cerrar sesión">🔑</button>
+            <a href="#bloque-practico" class="btn-compacto" title="Ir a práctica" aria-label="Ir a la zona práctica">☰</a>
+          </div>
+        </nav>
+
+        <div class="cuerpo-teoria porcentaje-100" id="cuerpo-teoria">
+
+<div class="barra-legal-superior">
+  <a href="#privacidad">Política de Privacidad</a> · <a href="#cookies">Política de Cookies</a>
+</div>
+
+          <div class="subtema">
+            <h1>Título Principal de la Lección</h1>
+            <p>Introducción al tema. Aquí va la explicación inicial clara y directa.</p>
+          </div>
+
+          <div class="visor-codigo">
+            <div class="visor-codigo-barra">ejemplo.js</div>
+            <pre><code>console.log("Hola trialidealab");</code></pre>
+          </div>
+
+          <div class="subtema">
+            <p>Continua el tema.<br>
+            Aquí continua la explicación del tema.</p>
+          </div>
+
+          <div class="nota-postit">
+            <strong>Nota:</strong> Recordatorio rápido de sintaxis o regla clave.
+          </div>
+
+          <div class="subtema">
+            <p>Continua el tema.<br>
+            Aquí continua la explicación del tema.</p>
+          </div>
+
+          <div class="ginger-dialogo">
+            <span class="ginger-etiqueta">Ginger</span>
+            <p>-Ginger: Si probás esto en el navegador, mirá primero la consola antes de tocar el CSS.</p>
+          </div>
+
+          <div class="subtema">
+            <p>Continua el tema.<br>
+            Aquí continua la explicación del tema.</p>
+          </div>
+
+          <div class="banner-separador"></div>
+
+          <div class="subtema" id="bloque-subtema-1">
+            <h2>Subtema 1: Desarrollo y Conceptos</h2>
+            <p>Explicación detallada del primer bloque temático.</p>
+          </div>
+
+          <div class="subtema">
+            <p>Continua el tema.<br>
+            Aquí continua la explicación del tema.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- DIV 2: Zona Práctica -->
+    <div class="zona-unificada" id="bloque-practico">
+      <h2>Taller Práctico y Material Visual</h2>
+
+      <div class="fila-multimedia" id="fila-multimedia">
+        <div class="caja-video-contenedor">
+          <div class="video-ligero" data-id="VIDEO_ID_PENDIENTE" data-duracion="0:00">
+<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Explicación en video sobre cómo estructurar HTML y CSS en TrialIdeaLab" loading="lazy">
+  </div>
+        </div>
+
+<button type="button" class="btn-intercambiar-medio" id="btn-orden-multimedia" title="Intercambiar posición de Video y Galería" aria-label="Intercambiar posición entre video y galería">🔁</button>
+
+        <div class="carrusel-esquemas">
+          Carrusel de Esquemas / Diagramas / Imágenes de apoyo
+        </div>
+      </div>
+
+      <div class="zona-practica">
+        <textarea id="notas-practica" class="bloc-notas" placeholder="Espacio de notas y práctica.
+Escribí acá tus apuntes o código de prueba..."></textarea>
+      </div>
+    </div>
+
+    <div class="banner-separador"></div>
+
+	<section class="aviso-foro" aria-label="Acceso al foro temático">
+      <p><strong>¿Tenés dudas sobre esta lección?</strong><br>Podés <a href="#registro">registrarte</a> e <a href="#login">ingresar con tu cuenta</a> para participar en su foro exclusivo.</p>
+      <p class="aviso-foro-regla">Este espacio está dedicado únicamente a consultas sobre el contenido actual.<br>Los permisos y niveles dentro de la comunidad evolucionan según tu participación y respeto.</p>
+    </section>
+
+    <footer>
+      <p>Diseño, código fuente, estructura UI/UX y personaje "Ginger" © 2026 Andrés / TrialIdeaLab. Todos los derechos reservados.</p>
+      <p>Contenidos educativos bajo licencia Creative Commons (CC BY-NC-ND 4.0).</p>
+      
+      <div class="barra-tema">
+        <button type="button" class="btn-tema" id="toggle-tema">Modo oscuro</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+const btnOrden = document.getElementById("btn-orden-multimedia");
+      const filaMultimedia = document.getElementById("fila-multimedia");
+      if (btnOrden && filaMultimedia) {
+        btnOrden.addEventListener("click", function() {
+          filaMultimedia.classList.toggle("invertido");
+        });
+      }
+
+    document.addEventListener("DOMContentLoaded", function() {
+      const root = document.documentElement;
+      const btnTema = document.getElementById("toggle-tema");
+      const guardado = localStorage.getItem("trialidealab-theme");
+      const prefiereOscuro = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      function aplicarTema(tema) {
+        if (tema === "dark") {
+          root.setAttribute("data-theme", "dark");
+          btnTema.textContent = "Modo claro";
+        } else {
+          root.removeAttribute("data-theme");
+          btnTema.textContent = "Modo oscuro";
+        }
+      }
+
+      aplicarTema(guardado || (prefiereOscuro ? "dark" : "light"));
+
+      btnTema.addEventListener("click", function() {
+        const esOscuro = root.getAttribute("data-theme") === "dark";
+        const siguiente = esOscuro ? "light" : "dark";
+        localStorage.setItem("trialidealab-theme", siguiente);
+        aplicarTema(siguiente);
+      });
+
+      function cerrarTodosLosDropdowns() {
+        document.querySelectorAll(".dropdown-menu-flotante").forEach(function(m) {
+          m.classList.remove("abierto");
+        });
+        document.querySelectorAll(".dropdown-wrap button").forEach(function(b) {
+          b.setAttribute("aria-expanded", "false");
+        });
+      }
+
+      function configurarDropdown(idBtn, idMenu) {
+        const btn = document.getElementById(idBtn);
+        const menu = document.getElementById(idMenu);
+        if (!btn || !menu) return;
+        btn.addEventListener("click", function(e) {
+          e.stopPropagation();
+          const estabaAbierto = menu.classList.contains("abierto");
+          cerrarTodosLosDropdowns();
+          if (!estabaAbierto) {
+            menu.classList.add("abierto");
+            btn.setAttribute("aria-expanded", "true");
+          }
+        });
+      }
+
+      configurarDropdown("btn-idioma", "menu-idioma");
+      configurarDropdown("btn-indice", "menu-indice");
+
+      document.addEventListener("click", cerrarTodosLosDropdowns);
+      document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape") cerrarTodosLosDropdowns();
+      });
+
+      const escalas = ["porcentaje-90", "porcentaje-100", "porcentaje-110", "porcentaje-120"];
+      let indiceEscala = 1;
+      const cuerpoTeoria = document.getElementById("cuerpo-teoria");
+      const btnZoom = document.getElementById("btn-zoom");
+
+      if (btnZoom && cuerpoTeoria) {
+        btnZoom.addEventListener("click", function() {
+          escalas.forEach(function(c) { cuerpoTeoria.classList.remove(c); });
+          indiceEscala = (indiceEscala + 1) % escalas.length;
+          cuerpoTeoria.classList.add(escalas[indiceEscala]);
+        });
+      }
+
+      let logueado = false;
+      const btnLogin = document.getElementById("btn-login");
+      btnLogin.addEventListener("click", function() {
+        logueado = !logueado;
+        btnLogin.textContent = logueado ? "👤" : "🔑";
+      });
+
+      const cajasVideo = document.querySelectorAll(".video-ligero");
+      const dominio = "https://www.youtube-nocookie.com";
+
+      cajasVideo.forEach(function(caja) {
+        const id = caja.getAttribute("data-id");
+        const duracion = caja.getAttribute("data-duracion");
+        const textoDuracion = duracion && duracion !== "0:00" ? ` <span>(${duracion})</span>` : "";
+
+        caja.insertAdjacentHTML("beforeend", `
+          <div class="boton-play-translucido"></div>
+          <div class="texto-cargar-video">Cargar video${textoDuracion}</div>
+        `);
+
+        caja.addEventListener("click", function() {
+          if (!id || id === "VIDEO_ID_PENDIENTE") {
+            this.innerHTML = `<div class="texto-cargar-video">Video pendiente de publicación<br><span>(Reemplazar data-id en el HTML)</span></div>`;
+            return;
+          }
+          const ruta = "/embed/" + id + "?rel=0&autoplay=1";
+          this.innerHTML = `<iframe src="${dominio + ruta}" title="Reproductor de video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
